@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liverpool FC - YNWA | Phill Code Fan Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#450a0a; color:white; text-align:center; }
+header { background:linear-gradient(135deg,#dc2626,#7f1d1d); padding:40px 15px; }
+header h1 { font-size:42px; }
+header h2 { color:#facc15; margin-top:5px; }
+header p { margin-top:8px; opacity:0.9; }
+.tabs { display:flex; justify-content:center; gap:8px; margin:15px; flex-wrap:wrap; }
+.tabs button { padding:10px 18px; border:none; border-radius:20px; font-weight:bold; cursor:pointer; background:white; color:#7f1d1d; }
+.tabs button.active { background:#facc15; }
+section { max-width:650px; margin:0 auto; padding:0 12px 30px; }
+.card { background:white; color:#111; padding:20px; border-radius:18px; margin-bottom:14px; }
+.score { font-size:32px; font-weight:bold; margin:10px 0; }
+button.red { background:#dc2626; color:white; border:none; padding:13px 20px; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer; margin:5px; }
+button.yellow { background:#facc15; color:#111; border:none; padding:13px 20px; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer; margin:5px; }
+.player { background:#fef2f2; padding:12px; border-radius:12px; margin:8px 0; display:flex; justify-content:space-between; text-align:left; }
+#chant { font-size:19px; font-weight:bold; margin:12px 0; min-height:50px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔴 LIVERPOOL FC 🔴</h1>
+  <h2>YOU'LL NEVER WALK ALONE!</h2>
+  <p>🏆 Anfield • The Reds • 19x League Champions<br>
+  Made by Phill Code - Liverpool Fan from Homa Bay, Kenya 🇰🇪</p>
+</header>
+
+<div class="tabs">
+  <button class="active" onclick="showTab('home',this)">🏠 Home</button>
+  <button onclick="showTab('players',this)">⚽ Players</button>
+  <button onclick="showTab('chant',this)">📣 YNWA</button>
+  <button onclick="showTab('quiz',this)">🧠 Quiz</button>
+</div>
+
+<section>
+  <div class="card" id="homeCard">
+    <h2>⚽ NEXT MATCH - ANFIELD</h2>
+    <p style="color:#666;">Anfield • Saturday 6 PM • Premier League</p>
+    <div class="score">LIVERPOOL <span style="color:#dc2626;">3 - 1</span> MAN UNITED</div>
+    <p>🔥 Liverpool Wins Again! Salah Scores! Mo Salah is King!</p>
+    <button class="red" onclick="cheer()">📣 CHEER FOR LIVERPOOL! 🔴</button>
+    <div id="cheerCount" style="margin-top:10px; font-weight:bold;">🔴 5,000 Kopites Cheering! YNWA!</div>
+    <br>
+    <h3>🎮 Game: Score For Liverpool!</h3>
+    <button class="red" onclick="shoot('left')">⬅️ Left</button>
+    <button class="yellow" onclick="shoot('middle')">⬆️ Middle</button>
+    <button class="red" onclick="shoot('right')">➡️ Right</button>
+    <div id="gameMsg" style="margin-top:10px; font-weight:bold;">Take your shot, striker!</div>
+    <div id="gameScore">Goals: 0</div>
+  </div>
+
+  <div class="card" id="playersCard" style="display:none;">
+    <h2>⭐ Liverpool Stars</h2>
+    <div class="player"><span>🧤 Alisson Becker - The Wall</span><b>⭐ 9.2</b></div>
+    <div class="player"><span>🛡️ Virgil van Dijk - Captain</span><b>⭐ 9.5</b></div>
+    <div class="player"><span>⚡ Mohamed Salah - Egyptian King 👑</span><b>⭐ 10.0</b></div>
+    <div class="player"><span>🎯 Phill Code Jr - Future Star</span><b>⭐ 9.8</b></div>
+    <p style="margin-top:10px; color:#666;">Who is YOUR favourite Liverpool player?</p>
+    <input type="text" id="favPlayer" placeholder="e.g Salah, Van Dijk, Szoboszlai..." style="width:100%; padding:12px; border-radius:10px; border:1px solid #ccc; margin:8px 0;">
+    <button class="red" onclick="votePlayer()">Vote ❤️</button>
+    <div id="voteMsg" style="font-weight:bold; margin-top:8px;"></div>
+  </div>
+
+  <div class="card" id="chantCard" style="display:none;">
+    <h2>📣 You'll Never Walk Alone</h2>
+    <div id="chant">When you walk through a storm, hold your head up high... 🎶<br>And you'll never walk alone! 🔴</div>
+    <button class="red" onclick="nextChant()">Next Chant 🔄</button>
+    <button class="yellow" onclick="alert('🎶 YOU\'LL NEVER WALK ALONE! 🔴🔴🔴')">🔊 Sing YNWA!</button>
+  </div>
+
+  <div class="card" id="quizCard" style="display:none;">
+    <h2>🧠 Are You A Real Liverpool Fan?</h2>
+    <p>What is Liverpool's home stadium?</p>
+    <button class="red" style="width:100%; margin:5px 0;" onclick="quiz('a')">A) Anfield</button>
+    <button class="red" style="width:100%; margin:5px 0; background:#e5e7eb; color:#111;" onclick="quiz('b')">B) Old Trafford</button>
+    <button class="red" style="width:100%; margin:5px 0; background:#e5e7eb; color:#111;" onclick="quiz('c')">C) Emirates</button>
+    <div id="quizMsg" style="font-weight:bold; margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>🔴 Why I Love Liverpool</h3>
+    <p>Because Liverpool never gives up! From Homa Bay to Anfield, we are one family. When Liverpool plays, my heart beats fast! YNWA!</p>
+    <p style="margin-top:10px;"><b>PHILL CODE - LIVERPOOL FOREVER! 🔴</b></p>
+  </div>
+</section>
+
+<footer style="padding:20px; opacity:0.7;">© 2026 Phill Code | Liverpool Fan Page | YNWA 🔴</footer>
+
+<script>
+let cheers = 5000, goals = 0;
+function cheer() { cheers++; document.getElementById("cheerCount").innerHTML = "🔴 " + cheers + " Kopites Cheering! YNWA!"; }
+function showTab(tab, btn) {
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("homeCard").style.display = tab==="home" ? "block":"none";
+  document.getElementById("playersCard").style.display = tab==="players" ? "block":"none";
+  document.getElementById("chantCard").style.display = tab==="chant" ? "block":"none";
+  document.getElementById("quizCard").style.display = tab==="quiz" ? "block":"none";
+}
+function shoot(pick) {
+  let keeper = ['left','middle','right'][Math.floor(Math.random()*3)];
+  if (pick === keeper) document.getElementById("gameMsg").innerHTML = "😭 Saved!";
+  else { goals++; document.getElementById("gameMsg").innerHTML = "GOOOAL FOR LIVERPOOL! 🎉🔴 SALAH SCORES!"; }
+  document.getElementById("gameScore").innerHTML = "Goals: " + goals;
+  if (goals >= 3) document.getElementById("gameMsg").innerHTML = "🏆 LIVERPOOL WINS! CHAMPIONS!";
+}
+let chants = [
+  "When you walk through a storm, hold your head up high... 🎶 And you'll never walk alone! 🔴",
+  "Ohhh, Mo Salah! Mo Salah! Mo Salah! 👑🔴",
+  "Liverpool! Liverpool! The Reds are here! 🔴🔥",
+  "Allez, Allez, Allez! Liverpool! 🎶",
+  "We are Liverpool, we never give up! YNWA! 🔴"
+];
+let ci = 0;
+function nextChant() { ci = (ci+1)%chants.length; document.getElementById("chant").innerHTML = chants[ci]; }
+function votePlayer() {
+  let p = document.getElementById("favPlayer").value || "Salah";
+  document.getElementById("voteMsg").innerHTML = "✅ Voted for " + p + "! Best player! 🔴";
+}
+function quiz(a) {
+  if (a === 'a') document.getElementById("quizMsg").innerHTML = "✅ CORRECT! Anfield! You are a real Kopite!";
+  else document.getElementById("quizMsg").innerHTML = "❌ No! It's Anfield! Try again!";
+}
+</script>
+
+</body>
+</html>
